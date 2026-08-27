@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peludos.Vet | Clínica Veterinaria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navegación -->
+    <header class="navbar">
+        <div class="logo-container">
+            <div class="logo-circle">
+                <span>P.V</span>
+            </div>
+            <h1>Peludos.Vet</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#citas" class="btn-primary">Agendar Cita</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section con fondo verde pastel -->
+        <section id="inicio" class="hero">
+            <div class="hero-container">
+                <div class="hero-text">
+                    <h2>Cuidamos de tu compañero con pasión y profesionalismo</h2>
+                    <p>Brindamos atención veterinaria dedicada y de excelencia. Tu tranquilidad y la salud de tu mascota
+                        son nuestra prioridad absoluta.</p>
+                    <div class="hero-actions">
+                        <a href="#citas" class="btn-primary btn-large">Reservar Consulta</a>
+                        <a href="#servicios" class="btn-outline">Conocer más</a>
+                    </div>
+                </div>
+                <div class="hero-image-container">
+                    <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Veterinario revisando a un perro" class="rounded-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Servicios -->
+        <section id="servicios" class="services-section">
+            <div class="section-title">
+                <h2>Nuestros Servicios Médicos</h2>
+                <p>Soluciones integrales para el bienestar de su mascota.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon-wrapper">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3047/3047886.png" alt="Consulta"
+                            class="cartoon-icon">
+                    </div>
+                    <h3>Consulta General</h3>
+                    <p>Evaluación médica exhaustiva, diagnóstico preciso y seguimiento para la prevención de
+                        enfermedades.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-wrapper">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2809/2809825.png" alt="Vacunación"
+                            class="cartoon-icon">
+                    </div>
+                    <h3>Vacunación</h3>
+                    <p>Esquemas preventivos y desparasitación para proteger su sistema inmunológico en cada etapa.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-wrapper">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2138/2138245.png" alt="Estética"
+                            class="cartoon-icon">
+                    </div>
+                    <h3>Higiene y Estética</h3>
+                    <p>Baños medicados, cortes de raza y limpieza profesional de oídos y glándulas.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-wrapper">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2933/2933116.png" alt="Nutrición"
+                            class="cartoon-icon">
+                    </div>
+                    <h3>Nutrición Premium</h3>
+                    <p>Distribuidores autorizados de alimento especializado y suplementos de alta calidad.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Citas -->
+        <section id="citas" class="appointment-section">
+            <div class="appointment-wrapper">
+                <div class="form-container">
+                    <h2>Agenda de Citas</h2>
+                    <p class="form-subtitle">Complete el formulario a continuación y reserve un espacio para su mascota
+                        de manera rápida y segura.</p>
+
+                    <form id="appointmentForm">
+                        <div class="input-group">
+                            <label for="petName">Nombre del Paciente</label>
+                            <input type="text" id="petName" required placeholder="Ingrese el nombre de su mascota">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="service">Servicio Solicitado</label>
+                            <select id="service" required>
+                                <option value="" disabled selected>Seleccione el motivo de su visita...</option>
+                                <option value="consulta">Consulta General</option>
+                                <option value="vacunacion">Vacunación o Desparasitación</option>
+                                <option value="estetica">Higiene y Estética Veterinaria</option>
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="input-group">
+                                <label for="date">Fecha Programada</label>
+                                <input type="date" id="date" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="time">Hora</label>
+                                <input type="time" id="time" required>
+                            </div>
+                        </div>
+
+                        <div id="timeError" class="error-message hidden">
+                            Atención: Los fines de semana nuestro horario de servicio concluye a las 14:00 hrs.
+                            Seleccione un horario previo.
+                        </div>
+
+                        <button type="submit" class="btn-primary full-width btn-submit">Confirmar Reservación</button>
+                    </form>
+
+                    <div id="successMessage" class="hidden success-card">
+                        <h3>Reservación Confirmada</h3>
+                        <p class="success-text">Hemos registrado su cita en nuestro sistema.</p>
+                        <div id="ticketDetails" class="ticket-info"></div>
+                        <button id="newAppointment" class="btn-outline">Programar Nueva Cita</button>
+                    </div>
+                </div>
+
+                <div class="contact-sidebar">
+                    <h3>Información de Contacto</h3>
+                    <div class="contact-item">
+                        <h4>Dirección</h4>
+                        <p>Calz. de los Misterios 612,<br>Col. Industrial, CDMX.</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>Atención Telefónica</h4>
+                        <p>55 7475 5275</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>Disponibilidad</h4>
+                        <p>Lunes a Viernes: 09:00 - 20:00<br>Sábados y Domingos: 09:00 - 14:00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Profesional de 4 Columnas -->
+    <footer class="corporate-footer">
+        <div class="footer-grid">
+            <div class="footer-col brand-col">
+                <div class="footer-logo">
+                    <div class="logo-circle-small"><span>P.V</span></div>
+                    Peludos.Vet
+                </div>
+                <p>Clínica veterinaria comprometida con la salud, nutrición y bienestar integral de las mascotas.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Especialidades</a></li>
+                    <li><a href="#citas">Agendar Cita</a></li>
+                    <li><a href="#">Portal del Cliente</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Nuestros Servicios</h4>
+                <ul>
+                    <li><a href="#">Medicina Preventiva</a></li>
+                    <li><a href="#">Estética Canina y Felina</a></li>
+                    <li><a href="#">Farmacia Veterinaria</a></li>
+                    <li><a href="#">Nutrición Especializada</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Horarios</h4>
+                <ul class="schedule-list">
+                    <li><span>Lun - Vie:</span> 09:00 - 20:00</li>
+                    <li><span>Sáb - Dom:</span> 09:00 - 14:00</li>
+                    <li><span>Emergencias:</span> Sujetas a disponibilidad</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <p>&copy; 2026 Peludos.Vet. Todos los derechos reservados.</p>
+                <div class="legal-links">
+                    <a href="#">Aviso de Privacidad</a>
+                    <a href="#">Términos y Condiciones</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
